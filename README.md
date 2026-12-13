@@ -10,7 +10,7 @@ Un rapport contient des mandats. Chaque `mandat` a un numéro, une date, un mont
 
 | N° | Travail | Fichier | Statut |
 |----|---------|---------|--------|
-| 1 | Représentation graphique de l'arbre XML | `arbre-xml-structure.png` | fait |
+| 1 | Représentation graphique de l'arbre XML | `ArbreXML.txt` | fait |
 | 2 | DTD | `rapport.dtd` (document : `rapport-dtd.xml`) | fait |
 | 3 | Schéma XML | `rapport.xsd` | fait |
 | 4 | Document XML valide selon le schéma | `rapport-xsd.xml` | fait |
