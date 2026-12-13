@@ -28,11 +28,11 @@ L'objectif est de modéliser, valider et transformer un rapport de mandats en ut
 ---
 
 
-### Screenshot 1 : Diagramme du Schéma XSD
+## Screenshot 1 : Diagramme du Schéma XSD
 
 <img width="567" height="667" alt="image" src="https://github.com/user-attachments/assets/4e9a3086-1442-4a89-a738-100790d856c3" />
 
-### Screenshot 2 : Résultat HTML après Transformation XSL
+## Screenshot 2 : Résultat HTML après Transformation XSL
 
 <img width="1018" height="696" alt="image" src="https://github.com/user-attachments/assets/808e3b86-c5e3-42e2-aa84-0aa9d09cbed6" />
 
