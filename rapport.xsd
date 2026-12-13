@@ -1,64 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-  <!-- Types simples -->
-  <xs:simpleType name="dateType">
-    <!-- accepte 2007-1-1 comme dans le document -->
-    <xs:restriction base="xs:string">
-      <xs:pattern value="\d{4}-\d{1,2}-\d{1,2}"/>
-    </xs:restriction>
-  </xs:simpleType>
+  <!-- 1. Racine : une suite de mandats -->
+  <xs:element name="rapport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="mandat" type="TMandat" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- Le numéro de mandat est unique -->
+    <xs:unique name="numUnique">
+      <xs:selector xpath="mandat"/>
+      <xs:field xpath="@num"/>
+    </xs:unique>
+  </xs:element>
 
-  <xs:simpleType name="montantType">
+  <!-- 2. Un mandat : un expéditeur puis un destinataire -->
+  <xs:complexType name="TMandat">
+    <xs:sequence>
+      <xs:element name="expediteur"   type="TPersonne"/>
+      <xs:element name="destinataire" type="TPersonne"/>
+    </xs:sequence>
+    <xs:attribute name="num"     type="xs:positiveInteger" use="required"/>
+    <xs:attribute name="date"    type="xs:date"            use="required"/>
+    <xs:attribute name="montant" type="TMontant"           use="required"/>
+    <xs:attribute name="etat"    type="TEtat"              use="required"/>
+  </xs:complexType>
+
+  <!-- 3. Une personne (même structure pour l'expéditeur et le destinataire) -->
+  <xs:complexType name="TPersonne">
+    <xs:attribute name="cin"    type="TCin"      use="required"/>
+    <xs:attribute name="nom"    type="xs:string" use="required"/>
+    <xs:attribute name="prenom" type="xs:string" use="required"/>
+    <xs:attribute name="ville"  type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <!-- 4. Types simples -->
+  <xs:simpleType name="TMontant">
     <xs:restriction base="xs:decimal">
       <xs:minExclusive value="0"/>
     </xs:restriction>
   </xs:simpleType>
 
-  <xs:simpleType name="etatType">
+  <xs:simpleType name="TEtat">
     <xs:restriction base="xs:string">
       <xs:enumeration value="reçu"/>
       <xs:enumeration value="non reçu"/>
     </xs:restriction>
   </xs:simpleType>
 
-  <xs:simpleType name="cinType">
-    <!-- une ou deux lettres majuscules suivies de chiffres -->
+  <!-- CIN : 1 ou 2 lettres majuscules suivies de chiffres -->
+  <xs:simpleType name="TCin">
     <xs:restriction base="xs:string">
-      <xs:pattern value="[A-Z]{1,2}\d+"/>
+      <xs:pattern value="[A-Z]{1,2}[0-9]+"/>
     </xs:restriction>
   </xs:simpleType>
 
-  <!-- Type complexe partagé par expediteur et destinataire -->
-  <xs:complexType name="personneType">
-    <xs:attribute name="cin"    type="cinType"   use="required"/>
-    <xs:attribute name="nom"    type="xs:string" use="required"/>
-    <xs:attribute name="prenom" type="xs:string" use="required"/>
-    <xs:attribute name="ville"  type="xs:string" use="required"/>
-  </xs:complexType>
-
-  <!-- Structure du document -->
-  <xs:element name="rapport">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element name="mandat" maxOccurs="unbounded">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="expediteur"   type="personneType"/>
-              <xs:element name="destinataire" type="personneType"/>
-            </xs:sequence>
-            <xs:attribute name="num"     type="xs:positiveInteger" use="required"/>
-            <xs:attribute name="date"    type="dateType"           use="required"/>
-            <xs:attribute name="montant" type="montantType"        use="required"/>
-            <xs:attribute name="etat"    type="etatType"           use="required"/>
-          </xs:complexType>
-        </xs:element>
-      </xs:sequence>
-    </xs:complexType>
-    <!-- deux mandats ne peuvent pas avoir le même numéro -->
-    <xs:unique name="numUnique">
-      <xs:selector xpath="mandat"/>
-      <xs:field xpath="@num"/>
-    </xs:unique>
-  </xs:element>
 </xs:schema>
+
