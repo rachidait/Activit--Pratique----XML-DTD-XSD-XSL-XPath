@@ -1,0 +1,16 @@
+rapport
+└── mandat (1 à plusieurs)
+    ├── @num
+    ├── @date
+    ├── @montant
+    ├── @etat
+    ├── expediteur
+    │   ├── @cin
+    │   ├── @nom
+    │   ├── @prenom
+    │   └── @ville
+    └── destinataire
+        ├── @cin
+        ├── @nom
+        ├── @prenom
+        └── @ville

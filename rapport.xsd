@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Types simples -->
+  <xs:simpleType name="dateType">
+    <!-- accepte 2007-1-1 comme dans le document -->
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{4}-\d{1,2}-\d{1,2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="montantType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="etatType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="reçu"/>
+      <xs:enumeration value="non reçu"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="cinType">
+    <!-- une ou deux lettres majuscules suivies de chiffres -->
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{1,2}\d+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Type complexe partagé par expediteur et destinataire -->
+  <xs:complexType name="personneType">
+    <xs:attribute name="cin"    type="cinType"   use="required"/>
+    <xs:attribute name="nom"    type="xs:string" use="required"/>
+    <xs:attribute name="prenom" type="xs:string" use="required"/>
+    <xs:attribute name="ville"  type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <!-- Structure du document -->
+  <xs:element name="rapport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="mandat" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="expediteur"   type="personneType"/>
+              <xs:element name="destinataire" type="personneType"/>
+            </xs:sequence>
+            <xs:attribute name="num"     type="xs:positiveInteger" use="required"/>
+            <xs:attribute name="date"    type="dateType"           use="required"/>
+            <xs:attribute name="montant" type="montantType"        use="required"/>
+            <xs:attribute name="etat"    type="etatType"           use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- deux mandats ne peuvent pas avoir le même numéro -->
+    <xs:unique name="numUnique">
+      <xs:selector xpath="mandat"/>
+      <xs:field xpath="@num"/>
+    </xs:unique>
+  </xs:element>
+</xs:schema>
