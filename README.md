@@ -15,17 +15,8 @@ L'objectif est de modéliser, valider et transformer un rapport de mandats en ut
 | [rapport.html](./rapport.html) | Résultat de la transformation en HTML |
 | [ArbreXML.txt](./ArbreXML.txt) | Représentation graphique de l'arbre XML |
 
-## 🌳 Structure XML
 
-```xml
-<rapport>
-  <mandat num="" date="" montant="" etat="">
-    <expediteur cin="" nom="" prenom="" ville="" />
-    <destinataire cin="" nom="" prenom="" ville="" />
-  </mandat>
-</rapport>
 
----
 
 
 ## Screenshot 1 : Diagramme du Schéma XSD
@@ -39,3 +30,14 @@ L'objectif est de modéliser, valider et transformer un rapport de mandats en ut
 > **Total des mandats : 4700**
 > **Total des mandats reçus : 1500**
 > **Total des mandats non reçus : 3200**
+## 🌳 Structure XML
+
+```xml
+<rapport>
+  <mandat num="" date="" montant="" etat="">
+    <expediteur cin="" nom="" prenom="" ville="" />
+    <destinataire cin="" nom="" prenom="" ville="" />
+  </mandat>
+</rapport>
+
+
